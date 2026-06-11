@@ -64,9 +64,11 @@ html, body {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(8px);
-  /* Hide-on-scroll behavior toggled by the `is-hidden` class (mobile only). */
+  /* Hide-on-scroll behavior toggled by the `is-hidden` class (mobile only).
+     `will-change` is applied via `.is-hidden` rather than statically, so the
+     browser only promotes the bar to its own compositor layer when a
+     transition is actually about to happen. */
   transition: transform var(--transition), opacity var(--transition);
-  will-change: transform;
 }
 
 /* Mobile-only: slide the topbar out when reading-mode hides it. */
@@ -76,6 +78,7 @@ html, body {
     /* Slight fade so it doesn't feel mechanical at the threshold. */
     opacity: 0;
     pointer-events: none;
+    will-change: transform;
   }
 }
 
