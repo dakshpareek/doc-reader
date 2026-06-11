@@ -1,0 +1,44 @@
+interface TopbarProps {
+  fileName: string | null;
+  onReset: () => void;
+  onOpen: () => void;
+}
+
+export function renderTopbar({ fileName, onReset, onOpen }: TopbarProps): HTMLElement {
+  const bar = document.createElement('header');
+  bar.className = 'topbar';
+  bar.innerHTML = `
+    <div class="topbar__brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="6" y="3" width="20" height="26" rx="2" fill="currentColor" opacity="0.08"/>
+        <rect x="6" y="3" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="10" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="10" y1="15" x2="22" y2="15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="10" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span class="topbar__brand-label">
+        <span class="topbar__brand-name">Doc Viewer</span>${
+          fileName
+            ? `<span class="topbar__filename" title="${escapeAttr(fileName)}">${escapeHtml(fileName)}</span>`
+            : ''
+        }
+      </span>
+    </div>
+    <div class="topbar__actions">
+      <button class="btn" data-action="open">Open file</button>
+      ${fileName ? `<button class="btn" data-action="reset">Close</button>` : ''}
+    </div>
+  `;
+
+  bar.querySelector<HTMLButtonElement>('[data-action="open"]')?.addEventListener('click', onOpen);
+  bar.querySelector<HTMLButtonElement>('[data-action="reset"]')?.addEventListener('click', onReset);
+  return bar;
+}
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+}
+
+function escapeAttr(s: string): string {
+  return escapeHtml(s);
+}

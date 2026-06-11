@@ -1,0 +1,23 @@
+{
+  "name": "doc-viewer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Lightweight in-browser DOCX viewer. No uploads, no installs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "dompurify": "^3.1.6",
+    "mammoth": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "gh-pages": "^6.1.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0"
+  }
+}

@@ -1,0 +1,99 @@
+/* Styles applied to the rendered document body — kept separate so we can
+   swap themes later without touching the app shell. */
+
+.doc {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  /* Long URLs / inline code / unbroken strings shouldn't push the page wider
+     than the viewport on mobile. */
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.doc h1, .doc h2, .doc h3, .doc h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 1.6em 0 0.6em;
+}
+.doc h1 { font-size: 2em; margin-top: 0; }
+.doc h2 { font-size: 1.5em; }
+.doc h3 { font-size: 1.25em; }
+.doc h4 { font-size: 1.05em; }
+
+.doc p { margin: 0 0 1em; }
+
+.doc a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.doc blockquote {
+  margin: 1.2em 0;
+  padding: 0.2em 1.2em;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.doc ul, .doc ol { padding-left: 1.4em; margin: 0 0 1em; }
+.doc li { margin: 0.25em 0; }
+
+.doc code {
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--rule);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+.doc pre {
+  background: var(--rule);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font-size: 0.9em;
+}
+.doc pre code { background: transparent; padding: 0; }
+
+/* Tables: wrapper scrolls horizontally on narrow screens so wide tables don't
+   crush their columns or push the page out. mammoth emits raw <table>; we wrap
+   each one in JS after parse (see ui/reader.ts). */
+.doc .table-scroll {
+  overflow-x: auto;
+  margin: 1.2em 0;
+  /* iOS momentum scroll feels native inside the scroll region. */
+  -webkit-overflow-scrolling: touch;
+}
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.doc .table-scroll table { margin: 0; }
+.doc th, .doc td {
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  text-align: left;
+  /* Allow column text to wrap so a single long cell doesn't blow up the row. */
+  overflow-wrap: anywhere;
+}
+.doc th { background: rgba(139, 90, 43, 0.06); font-weight: 600; }
+
+.doc img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 1em 0;
+}
+
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2em 0;
+}
