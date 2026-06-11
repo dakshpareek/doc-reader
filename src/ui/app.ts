@@ -1,6 +1,7 @@
 import { renderDropzone } from './dropzone';
 import { renderReader } from './reader';
 import { renderTopbar } from './topbar';
+import { installTopbarAutoHide } from './topbar-autohide';
 import { parseDocx } from '../parsers/docx';
 
 // Generous ceiling — past this, in-browser parsing reliably degrades regardless
@@ -19,14 +20,19 @@ type State =
 
 export function mountApp(root: HTMLElement) {
   let state: State = { kind: 'idle' };
+  // Cleanup for the scroll listener installed while a doc is open. We tear it
+  // down on every re-render so it never leaks across state transitions.
+  let detachAutoHide: (() => void) | null = null;
 
   const render = () => {
+    if (detachAutoHide) { detachAutoHide(); detachAutoHide = null; }
     root.innerHTML = '';
-    root.appendChild(renderTopbar({
+    const topbar = renderTopbar({
       fileName: 'fileName' in state ? state.fileName : null,
       onReset: () => setState({ kind: 'idle' }),
       onOpen: openFilePicker,
-    }));
+    });
+    root.appendChild(topbar);
 
     switch (state.kind) {
       case 'idle':
@@ -41,6 +47,9 @@ export function mountApp(root: HTMLElement) {
         break;
       case 'ready':
         root.appendChild(renderReader({ status: 'ready', html: state.html }));
+        // Auto-hide is only meaningful while there's a doc to read. The CSS
+        // gates it to mobile widths, so this is a no-op on desktop.
+        detachAutoHide = installTopbarAutoHide(topbar);
         break;
       case 'error':
         root.appendChild(renderReader({

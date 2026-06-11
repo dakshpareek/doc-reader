@@ -64,6 +64,25 @@ html, body {
   top: 0;
   z-index: 10;
   backdrop-filter: blur(8px);
+  /* Hide-on-scroll behavior toggled by the `is-hidden` class (mobile only). */
+  transition: transform var(--transition), opacity var(--transition);
+  will-change: transform;
+}
+
+/* Mobile-only: slide the topbar out when reading-mode hides it. */
+@media (max-width: 640px) {
+  .topbar.is-hidden {
+    transform: translateY(-100%);
+    /* Slight fade so it doesn't feel mechanical at the threshold. */
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Respect reduced-motion: fade only, no slide. */
+@media (prefers-reduced-motion: reduce) {
+  .topbar { transition: opacity var(--transition); }
+  .topbar.is-hidden { transform: none; }
 }
 
 .topbar__brand {
