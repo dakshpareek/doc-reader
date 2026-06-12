@@ -1,10 +1,24 @@
 interface TopbarProps {
   fileName: string | null;
+  isEditing: boolean;
   onReset: () => void;
   onOpen: () => void;
+  onEdit: () => void;
+  onSave: () => void;
+  onDownload: () => void;
+  onCancelEdit: () => void;
 }
 
-export function renderTopbar({ fileName, onReset, onOpen }: TopbarProps): HTMLElement {
+export function renderTopbar({
+  fileName,
+  isEditing,
+  onReset,
+  onOpen,
+  onEdit,
+  onSave,
+  onDownload,
+  onCancelEdit,
+}: TopbarProps): HTMLElement {
   const bar = document.createElement('header');
   bar.className = 'topbar';
   bar.innerHTML = `
@@ -27,11 +41,29 @@ export function renderTopbar({ fileName, onReset, onOpen }: TopbarProps): HTMLEl
     <div class="topbar__actions">
       <button class="btn" data-action="open">Open file</button>
       ${fileName ? `<button class="btn" data-action="reset">Close</button>` : ''}
+      ${fileName ? `<button class="btn" data-action="download">Download</button>` : ''}
+      ${
+        fileName && !isEditing
+          ? `<button class="btn btn--primary" data-action="edit">Edit</button>`
+          : ''
+      }
+      ${
+        isEditing
+          ? `
+            <button class="btn btn--primary" data-action="save">Save</button>
+            <button class="btn" data-action="cancel-edit">Cancel</button>
+          `
+          : ''
+      }
     </div>
   `;
 
   bar.querySelector<HTMLButtonElement>('[data-action="open"]')?.addEventListener('click', onOpen);
   bar.querySelector<HTMLButtonElement>('[data-action="reset"]')?.addEventListener('click', onReset);
+  bar.querySelector<HTMLButtonElement>('[data-action="download"]')?.addEventListener('click', onDownload);
+  bar.querySelector<HTMLButtonElement>('[data-action="edit"]')?.addEventListener('click', onEdit);
+  bar.querySelector<HTMLButtonElement>('[data-action="save"]')?.addEventListener('click', onSave);
+  bar.querySelector<HTMLButtonElement>('[data-action="cancel-edit"]')?.addEventListener('click', onCancelEdit);
   return bar;
 }
 

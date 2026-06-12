@@ -12,6 +12,19 @@
   word-break: normal;
 }
 
+.doc--editing {
+  outline: none;
+  caret-color: var(--accent);
+}
+
+.doc--editing:focus {
+  outline: none;
+}
+
+.doc--editing ::selection {
+  background: rgba(139, 90, 43, 0.2);
+}
+
 .doc h1, .doc h2, .doc h3, .doc h4 {
   font-family: var(--serif);
   font-weight: 600;

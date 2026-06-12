@@ -1,6 +1,7 @@
 type ReaderProps =
   | { status: 'loading'; fileName: string }
   | { status: 'ready'; html: string }
+  | { status: 'editing'; html: string; onDraftChange: (html: string) => void; onSave: () => void; onCancel: () => void }
   | { status: 'error'; message: string; onRetry?: () => void };
 
 export function renderReader(props: ReaderProps): HTMLElement {
@@ -28,6 +29,32 @@ export function renderReader(props: ReaderProps): HTMLElement {
     // html here has already been sanitized by the parser layer.
     body.innerHTML = props.html;
     wrapTables(body);
+    if (props.status === 'editing') {
+      body.classList.add('doc--editing');
+      body.contentEditable = 'true';
+      body.spellcheck = true;
+      body.setAttribute('role', 'textbox');
+      body.setAttribute('aria-multiline', 'true');
+      body.addEventListener('input', () => {
+        props.onDraftChange(body.innerHTML);
+      });
+      body.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key === 's') {
+          event.preventDefault();
+          props.onSave();
+        }
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          props.onCancel();
+        }
+      });
+      queueMicrotask(() => {
+        const selection = window.getSelection();
+        if (selection && !selection.rangeCount) {
+          body.focus();
+        }
+      });
+    }
     page.appendChild(body);
   }
 

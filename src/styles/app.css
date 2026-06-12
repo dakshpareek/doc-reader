@@ -143,6 +143,12 @@ html, body {
 .btn:hover { border-color: var(--ink-soft); }
 .btn:active { transform: translateY(1px); }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn--primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: white;
+}
+.btn--primary:hover { border-color: transparent; filter: brightness(1.03); }
 
 /* On the narrowest phones, drop the brand text to just the icon + filename
    so the action buttons stay on the same line. */
@@ -299,6 +305,11 @@ html, body {
   box-shadow: var(--shadow-page);
   padding: 72px 80px;
   min-height: 80vh;
+}
+
+.reader__page:focus-within {
+  outline: 2px solid rgba(139, 90, 43, 0.18);
+  outline-offset: 2px;
 }
 
 @media (max-width: 640px) {
