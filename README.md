@@ -35,14 +35,18 @@ npm run preview   # serve dist/ locally
 
 ## Deploy to GitHub Pages
 
-The repo expects to be served at `https://<you>.github.io/<repo>/`, so set the base path when building:
+The repo is intended to be served from the custom domain `https://docs.daksh.be/`, so the build should use the root base path:
 
 ```bash
-VITE_BASE=/doc-viewer/ npm run build
+npm run build:pages
 npm run deploy           # pushes dist/ to the gh-pages branch
 ```
 
-Then in **Settings → Pages**, point the source at the `gh-pages` branch.
+Deployment is automated on pushes to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs the same `npm run deploy` flow.
+
+The repo includes a [`public/CNAME`](public/CNAME) file so the published Pages branch carries the custom domain automatically.
+
+If you want to publish manually instead, keep the source in **Settings → Pages** pointed at the `gh-pages` branch and make sure the custom domain stays set to `docs.daksh.be`.
 
 ## Architecture
 

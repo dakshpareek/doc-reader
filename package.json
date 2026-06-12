@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build",
     "preview": "vite preview",
-    "deploy": "npm run build && gh-pages -d dist"
+    "deploy": "npm run build:pages && gh-pages -r git@github.com-personal:dakshpareek/doc-reader.git -d dist"
   },
   "dependencies": {
     "dompurify": "^3.1.6",
